@@ -36,7 +36,7 @@ An on-demand DCS World server for a small group. It boots when someone types
 > | **Join password** | **`CHANGE-ME`** |
 > | Mission | `Pretense_caucasus_dynspawn_v2.miz` — dynamic spawn + hot start + dynamic cargo, all 21 airbases |
 > | DCS | 2.9.28.26385 — WORLD, Caucasus, Marianas, Supercarrier, WWII-Armour |
-> | Volume | 100 GB gp3 (grown from 90 mid-install), 25.6 GB free after three mods |
+> | Volume | 100 GB gp3 (grown from 90 mid-install), 10.5 GB free after four mods |
 > | Rate | **$0.4980/hr** ($0.3140 baseline + 4 × $0.046 licence) |
 >
 > **Publicly listed** as `DCS SkyForge` (`isPublic = true`) — the password still
@@ -57,6 +57,8 @@ An on-demand DCS World server for a small group. It boots when someone types
 > installed and **flight-tested in multiplayer**. Hercules 6.8.2 (Anubis) and
 > UH-60L 2.1.5 (Kinkku) added 2026-08-21 -- the latter also registers
 > `UH-60L_DAP` and a `KC-130J` tanker, so that one package is three airframes.
+> Su-22M4 1.0 (VinntoreZ, folder `Su-22M4`, unit type `SU22`) added 2026-11-10
+> -- 3.6 GB, loads cleanly; it flies on the Su-27 Flanker plugin, so pilots need FC3 or the Su-27.
 > Integrity checks are off, so client-side mods are accepted.
 
 The design has exactly one organising principle: **the server should not exist

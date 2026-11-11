@@ -1,0 +1,41 @@
+aws_scheduler_schedule.game_night["saturday"]: Creating...
+aws_scheduler_schedule.game_night["wednesday"]: Creating...
+aws_scheduler_schedule.maintenance_boot[0]: Creating...
+aws_eip.dcs: Modifying... [id=eipalloc-0a85e156d769782cb]
+aws_scheduler_schedule.game_night["saturday"]: Creation complete after 1s [id=default/dcs-server-gamenight-saturday]
+aws_scheduler_schedule.game_night["wednesday"]: Creation complete after 1s [id=default/dcs-server-gamenight-wednesday]
+aws_scheduler_schedule.maintenance_boot[0]: Creation complete after 1s [id=default/dcs-server-maintenance-boot]
+aws_scheduler_schedule.maintenance_update[0]: Creating...
+aws_scheduler_schedule.maintenance_update[0]: Creation complete after 0s [id=default/dcs-server-maintenance-update]
+aws_eip.dcs: Modifications complete after 1s [id=eipalloc-0a85e156d769782cb]
+aws_eip_association.dcs: Creating...
+aws_lambda_function.bot[0]: Modifying... [id=dcs-server-bot]
+aws_eip_association.dcs: Creation complete after 1s [id=eipassoc-00018d42cda625ea6]
+aws_lambda_function.bot[0]: Modifications complete after 6s [id=dcs-server-bot]
+
+Apply complete! Resources: 5 added, 2 changed, 0 destroyed.
+
+Outputs:
+
+board_url = "https://d2fnld5ctt677j.cloudfront.net"
+cost_summary = {
+  "active_vcpus" = 4
+  "always_on_floor_usd_per_month" = "12.77 (storage + IP; add ~2.28 for snapshots)"
+  "breakdown" = {
+    "elastic_ip" = "730 hrs at 0.005 USD = 3.65 USD/mo"
+    "storage" = "100 GB gp3 at 0.0912 USD/GB-mo = 9.12 USD/mo"
+  }
+  "hyperthreading" = "ENABLED - licensing 4 vCPUs, costing 0.0920 USD/hr more than necessary"
+  "instance_type" = "m6a.xlarge"
+  "note" = "Add the instance baseline rate x hours played. See README.md for the full model."
+  "windows_license_usd_per_hour" = "0.1840"
+}
+discord_interactions_url = "https://wampevi02m.execute-api.ap-south-1.amazonaws.com/"
+get_administrator_password = "aws ec2 get-password-data --instance-id i-07cbbf9c7e37e5ed4 --priv-launch-key <path-to>.pem --region ap-south-2"
+instance_id = "i-07cbbf9c7e37e5ed4"
+public_ip = "16.113.17.96"
+rdp_tunnel = "aws ssm start-session --target i-07cbbf9c7e37e5ed4 --document-name AWS-StartPortForwardingSession --parameters portNumber=3389,localPortNumber=13389 --region ap-south-2"
+server_address = "16.113.17.96:10308"
+start_server = "aws ec2 start-instances --instance-ids i-07cbbf9c7e37e5ed4 --region ap-south-2"
+stop_server = "aws ec2 stop-instances --instance-ids i-07cbbf9c7e37e5ed4 --region ap-south-2"
+webgui_tunnel = "aws ssm start-session --target i-07cbbf9c7e37e5ed4 --document-name AWS-StartPortForwardingSession --parameters portNumber=8088,localPortNumber=8088 --region ap-south-2"

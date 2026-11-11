@@ -14,6 +14,8 @@
 #   * the fine-tuned router, an on-demand custom-model deployment in us-east-1;
 #   * Transcribe streaming in ap-south-1, for pilots' voice calls. Speech-to-text
 #     runs there, not on this box, because DCS needs both physical cores.
+#   * Titan Text Embeddings V2 in ap-south-1, for the knowledge-base service
+#     (dcs-bob rag/): one embedding per radio call, computed by Bedrock, not here.
 
 data "aws_iam_policy_document" "nomad" {
   statement {
@@ -24,6 +26,7 @@ data "aws_iam_policy_document" "nomad" {
       "arn:aws:bedrock:us-east-1:${data.aws_caller_identity.current.account_id}:inference-profile/us.amazon.nova-lite-v1:0",
       # A cross-region profile may serve the request from any region in its geography.
       "arn:aws:bedrock:*::foundation-model/amazon.nova-lite-v1:0",
+      "arn:aws:bedrock:ap-south-1::foundation-model/amazon.titan-embed-text-v2:0",
     ], compact([var.nomad_router_deployment_arn, var.nomad_router_model_arn]))
   }
 

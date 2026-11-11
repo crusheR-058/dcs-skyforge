@@ -83,7 +83,7 @@ if (Test-Path $awsExe) {
 } else {
     Read-S3Object -BucketName $Bucket -KeyPrefix $Prefix -Folder $Target -Region $region | Out-Null
 }
-foreach ($f in 'nomad.py', 'uv.exe', 'uv.lock', 'config.server.toml', 'gen') {
+foreach ($f in 'nomad.py', 'uv.exe', 'uv.lock', 'config.server.toml', 'mission.yaml', 'tactical.py', 'gen') {
     if (-not (Test-Path (Join-Path $Target $f))) { throw "bundle is missing $f - re-run the upload from the laptop" }
 }
 Copy-Item (Join-Path $Target 'config.server.toml') (Join-Path $Target 'config.toml') -Force
